@@ -57,9 +57,19 @@ type KafkaConnectSpec struct {
 	// ssl.cipher.suites, ssl.protocol, ssl.enabled.protocols).
 	Config *apiextensions.JSON `json:"config,omitempty" yaml:"config,omitempty" mapstructure:"config,omitempty"`
 
+	// The name of the Kafka Connect internal configuration topic. By default, the name
+	// of the topic is the same as the Kafka Connect cluster. Can be set only if the
+	// cluster is managed by an operator of version 0.46.0 or higher.
+	ConfigStorageTopic string `json:"configStorageTopic,omitempty" yaml:"configStorageTopic,omitempty" mapstructure:"configStorageTopic,omitempty"`
+
 	// Pass data from Secrets or ConfigMaps to the Kafka Connect pods and use them to
 	// configure connectors.
 	ExternalConfiguration *KafkaConnectSpecExternalConfiguration `json:"externalConfiguration,omitempty" yaml:"externalConfiguration,omitempty" mapstructure:"externalConfiguration,omitempty"`
+
+	// The ID of the Kafka Connect cluster. By default, the ID of the cluster is the same
+	// as the name of the Kafka Connect custom resource. Can be set only if the cluster is
+	// managed by an operator of version 0.46.0 or higher.
+	GroupID string `json:"groupId,omitempty" yaml:"groupId,omitempty" mapstructure:"groupId,omitempty"`
 
 	// The container image used for Kafka Connect pods. If no image name is explicitly
 	// specified, it is determined based on the `spec.version` configuration. The
@@ -86,6 +96,12 @@ type KafkaConnectSpec struct {
 	// consumer configuration.
 	Rack *KafkaConnectSpecRack `json:"rack,omitempty" yaml:"rack,omitempty" mapstructure:"rack,omitempty"`
 
+	// The name of the Kafka Connect internal offset storage topic. By default, the
+	// name of the topic is the same as the Kafka Connect cluster with the '-offsets'
+	// suffix. Can be set only if the cluster is managed by an operator of version
+	// 0.46.0 or higher.
+	OffsetStorageTopic string `json:"offsetStorageTopic,omitempty" yaml:"offsetStorageTopic,omitempty" mapstructure:"offsetStorageTopic,omitempty"`
+
 	// Pod readiness checking.
 	ReadinessProbe *KafkaConnectSpecReadinessProbe `json:"readinessProbe,omitempty" yaml:"readinessProbe,omitempty" mapstructure:"readinessProbe,omitempty"`
 
@@ -95,6 +111,12 @@ type KafkaConnectSpec struct {
 	// The maximum limits for CPU and memory resources and the requested initial
 	// resources.
 	Resources *KafkaConnectSpecResources `json:"resources,omitempty" yaml:"resources,omitempty" mapstructure:"resources,omitempty"`
+
+	// The name of the Kafka Connect internal status storage topic. By default, the name
+	// of the topic is the same as the Kafka Connect cluster with the '-status' suffix.
+	// Can be set only if the cluster is managed by an operator of version 0.46.0 or
+	// higher.
+	StatusStorageTopic string `json:"statusStorageTopic,omitempty" yaml:"statusStorageTopic,omitempty" mapstructure:"statusStorageTopic,omitempty"`
 
 	// Template for Kafka Connect and Kafka Mirror Maker 2 resources. The template
 	// allows users to specify how the `Pods`, `Service`, and other services are
